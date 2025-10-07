@@ -1,0 +1,38 @@
+# Homework 4: Lists / (CISS-109-01) / Vladimir Goncharov
+
+text = input("Enter words to process: ") # I ask the user for a string
+
+words = text.split() #split a string into words
+
+while True:
+    command = input('Type "longest", "replace", or "done": ').lower() # main loop
+
+    if command == "done":
+        print("bye-bye!!!!")
+        break
+
+    elif command == "longest":
+        longest_word = "" # find a most long word
+        for word in words:
+            if len(word) > len(longest_word):
+                longest_word = word
+        print("The longest word is", longest_word)
+
+    elif command == "replace":
+        while True:
+            index_input = input("Enter te index of the word to replace: ") #replacement by index
+            if not index_input.isdigit():
+                print("Invalid number! Try again")
+                continue
+            index = int(index_input)
+            if index < 0 or index >= len(words):
+                print("Invalid number! Try again")
+                continue
+            break
+
+        new_word = input("Enter the word to replace with: ")
+        words[index] = new_word
+        print("After replacement the words are:", " ".join(words))
+
+    else:
+        print("Invalid command!!! Try again")
